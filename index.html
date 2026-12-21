@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0c0a" />
+  <meta
+    name="description"
+    content="Shehzad Saeed — AI Video Creator crafting cinematic AI-powered videos, visual storytelling, and high-retention social content for digital platforms."
+  />
+  <title>Shehzad Saeed — AI Video Creator</title>
+  <link rel="preload" as="image" href="frames/frame_0001.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed scroll-based video frame canvas -->
+  <div class="canvas-stage" id="canvasStage" aria-hidden="true">
+    <canvas id="frameCanvas"></canvas>
+  </div>
+  <!-- Light adaptive scrim so background motion stays bold & vivid while text stays crisp -->
+  <div class="bg-scrim" id="bgScrim" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Shehzad Saeed Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M27.8 11.4C26.2 8.9 22.9 7.6 18.6 7.6C13.8 7.6 10.6 9.5 10.6 12.6C10.6 15.6 13.3 16.9 19.6 18.1C27.2 19.5 32.2 21.8 32.2 28.5C32.2 35.1 26.6 39.2 18.3 39.2C11.4 39.2 6.2 36.6 3.5 31.8L9.6 28.2C11.3 31.1 14.3 32.8 18.5 32.8C22.8 32.8 25.4 31.1 25.4 28.6C25.4 25.9 22.9 24.7 16.9 23.6C9.3 22.1 3.9 19.8 3.9 12.9C3.9 6.3 9.7 1.4 18.4 1.4C25.1 1.4 30.1 3.8 33 8.1L27.8 11.4Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">Shehzad Saeed</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#work" class="nav-link" data-section="work">My Work</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#testimonials" class="nav-link" data-section="testimonials">Testimonials</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-meta-row">
+            <div class="eyebrow">
+              <span>AI VIDEO CREATOR</span>
+              <span class="eyebrow-line" aria-hidden="true"></span>
+            </div>
+            <span class="availability-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Available for Projects
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Turning Ideas Into<br />
+            <span class="accent">Viral</span> Visual Experiences.
+          </h1>
+
+          <p class="hero-subtitle">
+            I&rsquo;m Shehzad Saeed, an AI Video Creator crafting engaging
+            AI-powered videos, cinematic stories and creative content for digital
+            platforms.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span>Explore My Work</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 10H16M16 10L11 5M16 10L11 15"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-contact>
+              <span>Contact Me</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect
+                  x="2.5"
+                  y="4.5"
+                  width="15"
+                  height="11"
+                  rx="2"
+                  fill="currentColor"
+                />
+                <path
+                  d="M3.5 5.5L10 10.5L16.5 5.5"
+                  stroke="#121210"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#metrics" class="scroll-cue" id="scrollCue" aria-label="Scroll to explore">
+        <span class="scroll-cue-label">Scroll to play</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Credibility Metrics Strip -->
+    <section class="metrics-section" id="metrics" aria-label="Key portfolio metrics">
+      <div class="container">
+        <div class="metrics-bar reveal">
+          <div class="metric-item">
+            <span class="metric-value" data-count="50" data-suffix="+">50+</span>
+            <span class="metric-label">AI Videos Delivered</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="2.5" data-decimals="1" data-suffix="M+">2.5M+</span>
+            <span class="metric-label">Organic Views Generated</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="48" data-suffix="h">48h</span>
+            <span class="metric-label">Avg. Concept Turnaround</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
+            <span class="metric-label">Client Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Work -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="section-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg viewBox="0 0 10 10" fill="none">
+            <path d="M2 1.5L7.5 5L2 8.5L3.6 5L2 1.5Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="section-header-row reveal">
+          <div>
+            <h2 class="section-title">My <span class="accent">Work</span></h2>
+            <p class="section-subcopy">Selected AI video productions across social, cinematic, and character-driven formats.</p>
+          </div>
+          <a href="#work" class="watch-latest" id="watchLatestBtn">
+            <span>Watch My Latest AI Videos</span>
+            <span class="circle-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M6.2 4.2L10 8L6.2 11.8"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">All Work</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="social">Social Media</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="storytelling">Storytelling</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="cinematic">Cinematic</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="experiments">Experiments</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article
+            class="work-card reveal"
+            tabindex="0"
+            role="button"
+            data-group="social"
+            data-title="Facebook AI Videos"
+            data-category="Social AI Series"
+            data-description="Scroll-stopping AI videos crafted for Facebook Reels and feeds — combining expressive characters, crisp humor, and high-retention pacing."
+            data-image="assets/work-facebook.jpg"
+          >
+            <img
+              src="assets/work-facebook.jpg"
+              alt="Facebook AI Videos — sunglasses dog in tuxedo beside silver sports car"
+              loading="lazy"
+            />
+            <div class="work-shade"></div>
+            <span class="work-corner-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 7L18 12L9 17V7Z" />
+              </svg>
+            </span>
+            <div class="work-meta">
+              <span class="meta-icon icon-facebook" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M14.2 21V13.2H16.8L17.2 10.1H14.2V8.2C14.2 7.3 14.5 6.7 15.8 6.7H17.3V3.9C17 3.9 16 3.8 14.9 3.8C12.5 3.8 10.9 5.2 10.9 7.9V10.1H8.2V13.2H10.9V21H14.2Z"
+                  />
+                </svg>
+              </span>
+              <span class="work-label">Facebook AI Videos</span>
+            </div>
+          </article>
+
+          <article
+            class="work-card reveal"
+            tabindex="0"
+            role="button"
+            data-group="social"
+            data-title="TikTok AI Videos"
+            data-category="Short-Form Viral Worlds"
+            data-description="Epic vertical and widescreen AI visuals tailored for TikTok hooks — blending fantasy world-building, dramatic sound design, and crisp transitions."
+            data-image="assets/work-tiktok.jpg"
+          >
+            <img
+              src="assets/work-tiktok.jpg"
+              alt="TikTok AI Videos — cloaked warrior looking over glowing fantasy castle"
+              loading="lazy"
+            />
+            <div class="work-shade"></div>
+            <span class="work-corner-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 7L18 12L9 17V7Z" />
+              </svg>
+            </span>
+            <div class="work-meta">
+              <span class="meta-icon icon-tiktok" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M16.5 3C16.8 5.2 18.2 6.8 20.5 7V10.1C18.9 10.1 17.5 9.6 16.4 8.8V14.7C16.4 18.2 13.7 21 10.2 21C6.8 21 4 18.2 4 14.7C4 11.2 6.8 8.4 10.2 8.4C10.6 8.4 11 8.4 11.4 8.5V11.8C11 11.6 10.6 11.5 10.2 11.5C8.5 11.5 7.2 12.9 7.2 14.7C7.2 16.4 8.5 17.8 10.2 17.8C12 17.8 13.3 16.4 13.3 14.7V3H16.5Z"
+                  />
+                </svg>
+              </span>
+              <span class="work-label">TikTok AI Videos</span>
+            </div>
+          </article>
+
+          <article
+            class="work-card reveal"
+            tabindex="0"
+            role="button"
+            data-group="storytelling"
+            data-title="AI Storytelling"
+            data-category="3D Animated Shorts"
+            data-description="Heartwarming 3D animated stories brought to life with expressive AI characters, cohesive lighting, and emotionally driven narrative arcs."
+            data-image="assets/work-storytelling.jpg"
+          >
+            <img
+              src="assets/work-storytelling.jpg"
+              alt="AI Storytelling — 3D animated boy smiling and pointing in warm room"
+              loading="lazy"
+            />
+            <div class="work-shade"></div>
+            <span class="work-corner-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 7L18 12L9 17V7Z" />
+              </svg>
+            </span>
+            <div class="work-meta">
+              <span class="meta-icon icon-youtube" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.5 7.5L17 12L9.5 16.5V7.5Z" />
+                </svg>
+              </span>
+              <span class="work-label">AI Storytelling</span>
+            </div>
+          </article>
+
+          <article
+            class="work-card reveal"
+            tabindex="0"
+            role="button"
+            data-group="cinematic"
+            data-title="Cinematic AI Videos"
+            data-category="Atmospheric Film Stills"
+            data-description="Moody, film-grade AI sequences shaped with deliberate camera movement, color grading, and skyline atmosphere."
+            data-image="assets/work-cinematic.jpg"
+          >
+            <img
+              src="assets/work-cinematic.jpg"
+              alt="Cinematic AI Videos — man in dark suit overlooking illuminated night skyline"
+              loading="lazy"
+            />
+            <div class="work-shade"></div>
+            <span class="work-corner-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 7L18 12L9 17V7Z" />
+              </svg>
+            </span>
+            <div class="work-meta">
+              <span class="meta-icon icon-plain" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.5L19 12L8 18.5V5.5Z" />
+                </svg>
+              </span>
+              <span class="work-label">Cinematic AI Videos</span>
+            </div>
+          </article>
+
+          <article
+            class="work-card reveal"
+            tabindex="0"
+            role="button"
+            data-group="storytelling"
+            data-title="Character-Based Videos"
+            data-category="Personality &amp; Mascots"
+            data-description="Consistent, memorable recurring AI characters designed to build audience recognition and viral shareability across episodes."
+            data-image="assets/work-character.jpg"
+          >
+            <img
+              src="assets/work-character.jpg"
+              alt="Character-Based Videos — fluffy white cat wearing black sunglasses"
+              loading="lazy"
+            />
+            <div class="work-shade"></div>
+            <span class="work-corner-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="play-badge play-hover-only" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 7L18 12L9 17V7Z" />
+              </svg>
+            </span>
+            <div class="work-meta">
+              <span class="meta-icon icon-plain" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3.5"
+                    y="8"
+                    width="17"
+                    height="12"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M3.5 9.5L19.5 4.8L20.5 8H3.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              <span class="work-label">Character-Based Videos</span>
+            </div>
+          </article>
+
+          <article
+            class="work-card reveal"
+            tabindex="0"
+            role="button"
+            data-group="experiments"
+            data-title="Creative Experiments"
+            data-category="R&amp;D &amp; Visual Concepts"
+            data-description="Exploratory AI workflows, macro light studies, and boundary-pushing visual concepts turning bold sparks into reality."
+            data-image="assets/work-experiments.jpg"
+          >
+            <img
+              src="assets/work-experiments.jpg"
+              alt="Creative Experiments — glowing Edison lightbulb against deep blue bokeh"
+              loading="lazy"
+            />
+            <div class="work-shade"></div>
+            <span class="work-corner-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="play-badge play-hover-only" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 7L18 12L9 17V7Z" />
+              </svg>
+            </span>
+            <div class="work-meta">
+              <span class="meta-icon icon-sparkle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2ZM19 16L19.9 18.4L22.3 19.3L19.9 20.2L19 22.6L18.1 20.2L15.7 19.3L18.1 18.4L19 16Z"
+                  />
+                </svg>
+              </span>
+              <span class="work-label">Creative Experiments</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Create -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg viewBox="0 0 10 10" fill="none">
+            <path d="M2 1.5L7.5 5L2 8.5L3.6 5L2 1.5Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <h2 class="section-title reveal">
+          What I <span class="accent">Create</span>
+        </h2>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-index" aria-hidden="true">01</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect
+                  x="6"
+                  y="14"
+                  width="26"
+                  height="20"
+                  rx="4"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                />
+                <path
+                  d="M32 21L42 15.5V32.5L32 27V21Z"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <h3>AI Video Creation</h3>
+            <p>Stunning AI videos shaped for clarity, mood, and impact.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-index" aria-hidden="true">02</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect
+                  x="8"
+                  y="20"
+                  width="32"
+                  height="20"
+                  rx="3.5"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                />
+                <path
+                  d="M8.5 20L38.2 11L40 16.8L10 25.5"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M17 17.5L19.8 22.8M26 14.8L28.8 20.1"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path d="M18 28H30M18 33H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>AI Storytelling &amp; Animation</h3>
+            <p>Bring characters and narrative worlds vividly to life.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-index" aria-hidden="true">03</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="34" cy="12" r="5" stroke="currentColor" stroke-width="2.4" />
+                <circle cx="13" cy="24" r="5" stroke="currentColor" stroke-width="2.4" />
+                <circle cx="34" cy="36" r="5" stroke="currentColor" stroke-width="2.4" />
+                <path
+                  d="M17.5 21.4L29.5 14.6M17.5 26.6L29.5 33.4"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <h3>Social Media Content</h3>
+            <p>High-retention Reels and shorts built for TikTok &amp; Facebook.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-wrap reveal">
+          <div class="photo-accent photo-accent-tl" aria-hidden="true"></div>
+          <div class="photo-accent photo-accent-br" aria-hidden="true"></div>
+          <figure class="about-photo">
+            <img
+              src="frames/frame_0144.png"
+              alt="Portrait of Shehzad Saeed"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <div class="about-copy glass-panel reveal">
+          <div class="inline-ornament">
+            <span class="ornament-line" aria-hidden="true"></span>
+            <svg viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 1.5L7.5 5L2 8.5L3.6 5L2 1.5Z" fill="currentColor" />
+            </svg>
+            <span class="about-label">About Me</span>
+          </div>
+
+          <h2 class="about-title">A Creative Mind Behind AI.</h2>
+          <p class="about-text">
+            I&rsquo;m passionate about exploring the possibilities of artificial
+            intelligence and transforming simple ideas into engaging visual
+            experiences. My goal is to create content that captures attention
+            and tells stories.
+          </p>
+
+          <ul class="capability-tags" aria-label="Core specialties">
+            <li>Cinematic AI Direction</li>
+            <li>Character Consistency</li>
+            <li>Short-Form Pacing</li>
+          </ul>
+
+          <div class="signature-wrap" aria-label="Shehzad Saeed signature">
+            <span class="signature-text">Shehzad Saeed</span>
+            <svg class="signature-underline" viewBox="0 0 240 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 19C62 12 146 6 236 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg viewBox="0 0 10 10" fill="none">
+            <path d="M2 1.5L7.5 5L2 8.5L3.6 5L2 1.5Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="section-header-row reveal">
+          <div>
+            <h2 class="section-title">
+              Client <span class="accent">Testimonials</span>
+            </h2>
+            <p class="section-subcopy">Feedback from creators, digital teams, and founders who partnered on AI video campaigns.</p>
+          </div>
+          <div class="rating-summary" aria-label="4.9 out of 5 average client rating">
+            <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-text"><strong>4.9 / 5</strong> Avg. Client Rating</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-top">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <span class="card-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p class="testimonial-quote">
+              Shehzad turned a rough two-line concept into a cinematic campaign
+              reel that tripled our average watch time on Facebook and Instagram.
+            </p>
+            <div class="testimonial-footer">
+              <div class="author-block">
+                <span class="author-avatar" aria-hidden="true">HT</span>
+                <div class="author-info">
+                  <strong>Hamza Tariq</strong>
+                  <span>Founder, PulseMedia Studio</span>
+                </div>
+              </div>
+              <span class="project-tag">Facebook AI</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card featured-testimonial reveal">
+            <div class="testimonial-top">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <span class="card-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p class="testimonial-quote">
+              A rare mix of visual taste and turnaround speed. Every transition,
+              lighting cue, and character frame felt deliberate &mdash; easily our
+              highest-performing TikTok series this year.
+            </p>
+            <div class="testimonial-footer">
+              <div class="author-block">
+                <span class="author-avatar" aria-hidden="true">EM</span>
+                <div class="author-info">
+                  <strong>Elena Martinez</strong>
+                  <span>Growth Lead, Horizon Digital</span>
+                </div>
+              </div>
+              <span class="project-tag">TikTok AI</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-top">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <span class="card-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p class="testimonial-quote">
+              From narrative pacing to final polish, collaborating with Shehzad
+              felt like working with a boutique film studio. Delivered ahead of
+              schedule with zero revisions needed.
+            </p>
+            <div class="testimonial-footer">
+              <div class="author-block">
+                <span class="author-avatar" aria-hidden="true">DO</span>
+                <div class="author-info">
+                  <strong>Daniel Okafor</strong>
+                  <span>Creative Director, Northstar Labs</span>
+                </div>
+              </div>
+              <span class="project-tag">Cinematic AI</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA & Footer -->
+    <footer class="site-footer" id="contact">
+      <svg
+        class="footer-waves"
+        viewBox="0 0 1440 280"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 95C210 38 390 142 660 88C910 38 1180 12 1440 72"
+          stroke="rgba(201,218,169,0.24)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M0 165C260 110 470 215 780 155C1060 100 1240 168 1440 118"
+          stroke="rgba(201,218,169,0.18)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M0 240C290 195 570 265 890 212C1160 168 1310 232 1440 205"
+          stroke="rgba(201,218,169,0.12)"
+          stroke-width="1.2"
+        />
+      </svg>
+
+      <div class="container">
+        <div class="cta-row reveal">
+          <div class="cta-copy">
+            <div class="cta-heading-row">
+              <span class="cta-bracket" aria-hidden="true"></span>
+              <h2>Have an Idea? Let&rsquo;s Create It.</h2>
+            </div>
+            <p>
+              Feel free to connect with me for collaborations, projects or just a
+              chat!
+            </p>
+          </div>
+
+          <div class="cta-divider" aria-hidden="true"></div>
+
+          <div class="cta-actions">
+            <div class="social-links">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+                aria-label="Instagram"
+              >
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3.5"
+                    y="3.5"
+                    width="17"
+                    height="17"
+                    rx="5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+                </svg>
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn social-btn-solid"
+                aria-label="Facebook"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M14.2 21V13.2H16.8L17.2 10.1H14.2V8.2C14.2 7.3 14.5 6.7 15.8 6.7H17.3V3.9C17 3.9 16 3.8 14.9 3.8C12.5 3.8 10.9 5.2 10.9 7.9V10.1H8.2V13.2H10.9V21H14.2Z"
+                  />
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="social-btn social-btn-solid"
+                data-open-contact
+                aria-label="Email Shehzad Saeed"
+              >
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3.5"
+                    y="6"
+                    width="17"
+                    height="12"
+                    rx="2"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M4.5 7L12 12.5L19.5 7"
+                    stroke="#11120e"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-primary" data-open-contact>
+              <span>Contact Me</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 10H16M16 10L11 5M16 10L11 15"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 Shehzad Saeed. All rights reserved.</p>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#testimonials">Testimonials</a>
+          </nav>
+          <p class="footer-tagline">Create &bull; Inspire &bull; Grow</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Work Preview Modal -->
+  <div class="modal-backdrop" id="workModal" hidden>
+    <div class="modal-card modal-work" role="dialog" aria-modal="true" aria-labelledby="workModalTitle">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close preview">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="modal-media">
+        <img id="workModalImage" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span class="modal-kicker" id="workModalCategory"></span>
+        <h3 id="workModalTitle"></h3>
+        <p id="workModalDescription"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" data-open-contact>
+            <span>Start a Similar Project</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4 10H16M16 10L11 5M16 10L11 15"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contactModal" hidden>
+    <div class="modal-card modal-contact" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close contact dialog">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <span class="modal-kicker">Let&rsquo;s Collaborate</span>
+      <h3 id="contactModalTitle">Tell Me About Your Idea</h3>
+      <form id="contactForm" class="contact-form">
+        <label class="field">
+          <span>Your Name</span>
+          <input type="text" name="name" placeholder="Ali Raza" required />
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>Project Brief</span>
+          <textarea
+            name="message"
+            rows="4"
+            placeholder="Share your video concept, platform, or timeline..."
+            required
+          ></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">
+          <span>Send Message</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4 10H16M16 10L11 5M16 10L11 15"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </form>
+      <div class="contact-success" id="contactSuccess" hidden>
+        <h4>Message Ready!</h4>
+        <p>Thanks for reaching out. Your project idea has been captured &mdash; Shehzad will get back to you soon.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
